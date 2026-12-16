@@ -45,3 +45,13 @@ RACES = [
 def generate_race():
     """Возвращает случайную расу персонажа."""
     return random.choice(RACES)
+
+CLASSES = [
+    "Воин", "Маг", "Плут", "Жрец",
+    "Паладин", "Следопыт", "Бард", "Друид",
+]
+
+
+def generate_class():
+    """Возвращает случайный класс персонажа."""
+    return random.choice(CLASSES)
