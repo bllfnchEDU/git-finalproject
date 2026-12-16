@@ -55,3 +55,8 @@ CLASSES = [
 def generate_class():
     """Возвращает случайный класс персонажа."""
     return random.choice(CLASSES)
+
+
+def calculate_modifier(stat_value):
+    """Считает модификатор характеристики по правилам D&D."""
+    return (stat_value - 10) // 2
