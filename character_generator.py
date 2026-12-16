@@ -1,5 +1,6 @@
 """Генератор случайных персонажей для настольных ролевых игр."""
 import random
+import sys
 
 FIRST_NAMES = [
     "Арон", "Бриана", "Гимли", "Эльвира", "Торин",
@@ -79,3 +80,29 @@ def generate_backstory():
         "и странствует, пытаясь забыть своё прошлое.",
     ]
     return f"{random.choice(beginnings)} {random.choice(endings)}"
+
+
+def format_character_card(name, race, char_class, stats, backstory):
+    """Собирает текстовую карточку персонажа."""
+    border = "=" * 40
+    divider = "-" * 40
+    lines = [border, f" {name}", f" {race} | {char_class}", divider]
+    for stat_name, value in stats.items():
+        modifier = calculate_modifier(value)
+        lines.append(f" {stat_name:<14}{value:>3}  ({modifier:+d})")
+    lines += [divider, " История:", f" {backstory}", border]
+    return "\n".join(lines)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    name = generate_name()
+    race = generate_race()
+    char_class = generate_class()
+    stats = assign_stats()
+    backstory = generate_backstory()
+    print(format_character_card(name, race, char_class, stats, backstory))
+
+
+if __name__ == "__main__":
+    main()
