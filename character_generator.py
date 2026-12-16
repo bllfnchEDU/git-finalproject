@@ -21,3 +21,17 @@ def roll_dice(sides):
     if sides < 2:
         raise ValueError("У кубика должно быть минимум 2 грани")
     return random.randint(1, sides)
+
+STAT_NAMES = [
+    "Сила", "Ловкость", "Телосложение",
+    "Интеллект", "Мудрость", "Харизма",
+]
+
+
+def assign_stats():
+    """Бросает 4d6 для каждой характеристики, отбрасывая минимум."""
+    stats = {}
+    for stat_name in STAT_NAMES:
+        rolls = sorted(roll_dice(6) for _ in range(4))
+        stats[stat_name] = sum(rolls[1:])
+    return stats
