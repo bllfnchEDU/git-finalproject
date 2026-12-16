@@ -35,3 +35,13 @@ def assign_stats():
         rolls = sorted(roll_dice(6) for _ in range(4))
         stats[stat_name] = sum(rolls[1:])
     return stats
+
+RACES = [
+    "Человек", "Эльф", "Дворф", "Полурослик",
+    "Гном", "Полуорк", "Тифлинг", "Драконорождённый",
+]
+
+
+def generate_race():
+    """Возвращает случайную расу персонажа."""
+    return random.choice(RACES)
