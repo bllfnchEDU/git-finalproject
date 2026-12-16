@@ -14,3 +14,10 @@ LAST_NAMES = [
 def generate_name():
     """Возвращает случайное имя персонажа."""
     return f"{random.choice(FIRST_NAMES)} {random.choice(LAST_NAMES)}"
+
+
+def roll_dice(sides):
+    """Эмулирует бросок кубика с заданным числом граней."""
+    if sides < 2:
+        raise ValueError("У кубика должно быть минимум 2 грани")
+    return random.randint(1, sides)
